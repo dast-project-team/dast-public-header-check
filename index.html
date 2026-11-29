@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DAST Platform for HTTPS and security-header assessment with downloadable mitigation reports.">
+<meta name="theme-color" content="#0a111a">
+<title>DAST Platform · Website Assessment</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111a;--nav:#0e1721;--surface:#111c27;--surface-alt:#152330;--border:#263847;--muted:#a6b8c8;--text:#eef6fb;--mint:#65eac7;--amber:#ffd082;--blue:#a9c7ff;font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}[hidden]{display:none!important}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.7}:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:236px;display:flex;flex-direction:column;padding:24px 16px;background:var(--nav);border-right:1px solid var(--border)}.brand{display:flex;align-items:center;gap:12px;color:var(--text);margin:0 2px 36px;font-size:19px;font-weight:800;letter-spacing:-.45px}.brand small,.project-label small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}.mark,.project-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:12px;background:#133631;color:var(--mint);border:1px solid #26564b;font-weight:800}.mark{font-size:28px}.sidebar nav{display:grid;gap:5px}.nav-group{font-size:10px;color:var(--muted);letter-spacing:.12em;margin:0 12px 8px;font-weight:750}.sidebar nav a{display:flex;gap:11px;padding:9px 11px;color:var(--muted);border:1px solid transparent;border-radius:8px}.sidebar nav a:hover,.sidebar nav a[aria-current]{background:#13302e;color:var(--mint);text-decoration:none;border-color:#224c44}.nav-icon{width:16px;text-align:center}.project-label{margin-top:auto;border-top:1px solid var(--border);padding:17px 2px 0;display:flex;align-items:center;gap:10px;font-weight:700}
+.workspace{margin-left:236px}.topbar{min-height:64px;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}.topbar span{color:var(--muted);font-size:13px}.topbar strong{color:var(--text)}main{max-width:1330px;margin:auto;padding:28px 32px 24px}.hero{overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,30%);align-items:center;min-height:285px;padding:32px;gap:12px;background:linear-gradient(120deg,#142832,#102e32);border:1px solid #2b5153;border-radius:16px}.hero-content{z-index:1}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.3vw,59px);line-height:1.06;letter-spacing:-.045em;margin:8px 0 10px}h2{font-size:23px;letter-spacing:-.025em;line-height:1.2}h3{font-size:15px}p{color:var(--muted)}.hero p{max-width:560px}.beam{place-self:center;width:min(100%,245px);aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;background:repeating-radial-gradient(circle, transparent 0 22px,#82f7d735 23px 24px,transparent 25px 31px),conic-gradient(from 45deg,transparent,#63efbd24 54deg,transparent 58deg);box-shadow:0 0 65px #54d6b31a}.beam:before,.beam:after{content:"";position:absolute;border-radius:50%;width:7px;height:7px;background:var(--mint);box-shadow:0 0 16px var(--mint);left:19%;top:56%}.beam:after{left:74%;top:25%}.beam span{display:grid;place-items:center;width:76px;aspect-ratio:1;border-radius:22px;border:1px solid #5ee3c075;background:#143b3c;color:var(--mint);font-size:50px;line-height:1;box-shadow:0 0 42px #61e8c93d}
+.url-form{margin-top:21px}.url-form label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.url-line,.actions,.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.url-line input{flex:1 1 250px;min-width:0;background:#0b1721;color:var(--text);border:1px solid #416172;padding:10px 12px;border-radius:8px}.button{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--surface-alt);color:var(--text);border:1px solid #3a5163;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:750}.button:hover,.button[aria-pressed="true"]{border-color:var(--mint);text-decoration:none}.primary{background:var(--mint);color:#06241d;border-color:var(--mint);padding:10px 15px}.primary:hover{background:#a3f5de}.helper{margin-top:9px;font-size:12px}.inline{background:none;border:0;padding:0;color:var(--mint);font:inherit;text-decoration:underline}.notice{margin-top:12px;font-size:13px;color:var(--amber)}.notice:empty{display:none}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 14px}.section-heading p{font-size:13px;margin-top:4px;overflow-wrap:anywhere}.mode{background:#123730;border:1px solid #29574b;border-radius:99px;color:var(--mint);font-size:12px;font-weight:700;padding:4px 9px;white-space:nowrap}.mode.demo{background:#3b2d18;border-color:#64502c;color:var(--amber)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 16px}.card,.panel{border:1px solid var(--border);background:var(--surface);border-radius:12px}.card{padding:13px 16px}.card span{display:block;color:var(--muted);font-size:13px}.card strong{font-size:31px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.good{color:var(--mint)}.attention{color:var(--amber)}.unknown{color:var(--blue)}
+.panel-head{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filters button{font-size:12px;padding:5px 8px}.filters button[aria-pressed="true"]{background:#173931;color:var(--mint)}.report-meta{font-size:12px;padding:0 18px 12px}.findings{margin:0}.finding{display:grid;grid-template-columns:minmax(160px,1fr) minmax(280px,2fr);gap:12px;padding:13px 18px;border-top:1px solid var(--border)}.finding dt{font-weight:700}.finding dd{margin:0;color:var(--muted);font-size:13px}.badge{display:inline-block;padding:2px 7px;border:1px solid currentColor;border-radius:90px;font-size:11px;font-weight:750;margin-right:7px}.exports{padding:13px 18px;border-top:1px solid var(--border)}.scope{padding:15px 18px}.scope p,.project p{font-size:13px;margin-top:7px}.project{padding:20px;margin-top:20px}.project h2{margin-top:5px}.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.person{border:1px solid var(--border);border-radius:8px;padding:11px}.person small{color:var(--muted)}footer{margin-top:19px;font-size:12px;color:var(--muted)}.empty{padding:16px 18px;border-top:1px solid var(--border)}
+@media(max-width:920px){.sidebar{width:184px}.workspace{margin-left:184px}.topbar,main{padding-left:20px;padding-right:20px}.hero{padding:24px}.people{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{position:static;width:auto;display:flex;flex-flow:row wrap;align-items:center;gap:10px;padding:12px;border-right:0;border-bottom:1px solid var(--border)}.brand{margin:0}.sidebar nav{display:flex;gap:2px}.sidebar nav a{padding:5px 7px}.nav-icon,.nav-group,.project-label{display:none}.workspace{margin-left:0}.topbar,main{padding-left:14px;padding-right:14px}.topbar{min-height:52px}.hero{grid-template-columns:1fr;padding:19px}.beam{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.finding{grid-template-columns:1fr;gap:4px}}
+@media print{:root{color-scheme:light;--text:#07141e;--muted:#304454;--border:#a0aeb8;--mint:#145f49;--amber:#784d0b;--blue:#2d4c81}body,.panel,.card{background:#fff;color:var(--text)}.sidebar,.topbar,.hero,.filters,.exports,.project,footer{display:none}.workspace{margin:0}main{padding:0}.section-heading{margin-top:0}.finding{break-inside:avoid}.card{break-inside:avoid}.badge,.mode,.mode.demo{background:#fff;color:var(--text)}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="mark" aria-hidden="true">⬡</span><span>DAST Platform<small>Security assessment</small></span></a>
+  <nav aria-label="Workspace">
+    <div class="nav-group">WORKSPACE</div>
+    <a href="#overview" aria-current="location"><span class="nav-icon" aria-hidden="true">▦</span> Website check</a>
+    <a href="#report" id="report-nav" hidden><span class="nav-icon" aria-hidden="true">▤</span> Assessment report</a>
+    <a href="#project"><span class="nav-icon" aria-hidden="true">ⓘ</span> About project</a>
+  </nav>
+  <div class="project-label"><span class="project-icon" aria-hidden="true">KM</span><span>Project 13<small>KM - 3435</small></span></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><span>Workspace / <strong>Website assessment</strong></span><a class="button" id="source-download" href="./index.html" download="index.html">↓ Download website HTML</a></header>
+  <main id="overview">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <div class="eyebrow">Application security</div>
+        <h1 id="page-title">Check a website</h1>
+        <p>Enter a public HTTPS address to check its response and security headers, then export your findings and recommended fixes.</p>
+        <form class="url-form" id="website-form">
+          <label for="website-url">Website URL</label>
+          <div class="url-line"><input id="website-url" name="url" type="url" inputmode="url" spellcheck="false" required maxlength="2048" aria-describedby="target-help"><button class="button primary" id="run-button" type="submit">Run assessment →</button></div>
+          <p class="helper" id="target-help"><button class="inline" id="fill-target" type="button">Use our project URL</button> · <button class="inline" id="view-demo" type="button">View example report</button></p>
+        </form>
+        <p class="notice" id="check-message" role="status"></p>
+      </div>
+      <div class="beam" aria-hidden="true"><span>⬡</span></div>
+    </section>
+
+    <section id="report" hidden aria-labelledby="report-title">
+      <div class="section-heading">
+        <div><h2 id="report-title" tabindex="-1">Website assessment report</h2><p id="report-target"></p></div>
+        <span class="mode" id="report-mode"></span>
+      </div>
+      <div class="cards" aria-label="Assessment summary">
+        <div class="card"><span>Total checks</span><strong id="total-count">0</strong></div>
+        <div class="card"><span>Passed</span><strong class="good" id="passed-count">0</strong></div>
+        <div class="card"><span>Needs attention</span><strong class="attention" id="attention-count">0</strong></div>
+        <div class="card"><span>Not checked</span><strong class="unknown" id="unknown-count">0</strong></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Findings and mitigations</h3>
+          <div class="filters" role="group" aria-label="Filter findings">
+            <button class="button" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="button" type="button" data-filter="attention" aria-pressed="false">Needs attention</button>
+            <button class="button" type="button" data-filter="good" aria-pressed="false">Passed</button>
+            <button class="button" type="button" data-filter="unknown" aria-pressed="false">Not checked</button>
+          </div>
+        </div>
+        <p class="report-meta" id="report-meta"></p>
+        <dl class="findings" id="findings"></dl>
+        <p class="empty" id="empty-filter" hidden>No findings match this filter.</p>
+        <div class="actions exports" aria-label="Export full report">
+          <button class="button primary" type="button" id="download-json">Download JSON</button>
+          <button class="button" type="button" id="download-csv">Download CSV</button>
+          <button class="button" type="button" id="print-report">Print / Save as PDF</button>
+        </div>
+      </div>
+      <div class="scope">
+        <h3>Assessment scope</h3>
+        <p>This report covers one HTTP response and the security headers listed above. The report uses one header-only request to the displayed URL. Query strings and fragments are omitted. Passing checks apply to that response. Redirects, blocked requests and unsuccessful responses are reported separately.</p>
+      </div>
+    </section>
+    <section class="panel project" id="history-section" aria-labelledby="history-title">
+  <h2 id="history-title">Report history</h2>
+  <p>The last 10 live reports are saved in this browser.</p>
+  <p id="history-status" role="status"></p>
+  <ul id="history-list"></ul>
+</section>
+    <section class="panel project" id="project" aria-labelledby="project-title">
+      <div class="eyebrow">Project 13 · KM - 3435</div>
+      <h2 id="project-title">Dynamic Application Security Testing (DAST) Automation Platform</h2>
+      <p>The academic proposal explores MERN and OWASP ZAP. This implementation uses a Node.js backend for passive HTTPS and security-header checks on public pages.</p>
+      <div class="people">
+        <div class="person"><h3>Nabanita Kundu</h3><small>Student · 12000223034</small></div>
+        <div class="person"><h3>Neha Ghosh</h3><small>Student · 12000223035</small></div>
+        <div class="person"><h3>Prof. Md. Keramot Hossain Mondal</h3><small>Project supervisor</small></div>
+      </div>
+    </section>
+    <footer>DAST Platform · Project 13</footer>
+  </main>
+</div>
+<script>
+"use strict";
+
+const targetUrl = "https://dast-project-team.github.io/dast-automation-platform/";
+// Leave blank when the dashboard and backend run on the same Render service.
+// When publishing this file to GitHub Pages, set this to your Render service origin.
+const API_ORIGIN = "";
+
+const labels = { good: "Passed", attention: "Needs attention", unknown: "Not checked" };
+const headerRules = [
+  {
+    key: "strict-transport-security",
+    title: "HSTS",
+    passes: value => /(?:^|;)\s*max-age\s*=\s*0*[1-9]\d*\s*(?:;|$)/i.test(value),
+    ok: "The response includes HSTS with a positive max-age.",
+    fix: "Serve Strict-Transport-Security with a positive max-age after verifying HTTPS on the intended host."
+  },
+  {
+    key: "content-security-policy",
+    title: "Content Security Policy",
+    passes: value => Boolean(value),
+    ok: "A Content-Security-Policy header is present. Review its directives separately.",
+    fix: "Configure a Content-Security-Policy response header at the host or edge to limit sources for scripts and other resources."
+  },
+  {
+    key: "x-content-type-options",
+    title: "MIME sniffing protection",
+    passes: value => value.toLowerCase() === "nosniff",
+    ok: "The response sets X-Content-Type-Options to nosniff.",
+    fix: "Set the X-Content-Type-Options response header to nosniff."
+  },
+  {
+    key: "referrer-policy",
+    title: "Referrer Policy",
+    passes: value => new Set(["no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin", "origin-when-cross-origin", "strict-origin-when-cross-origin"]).has(value.split(",").at(-1).trim().toLowerCase()),
+    ok: "The response declares a recognized referrer policy that avoids sending the full URL in at least some contexts.",
+    fix: "Set a Referrer-Policy response header appropriate for the application, such as strict-origin-when-cross-origin."
+  }
+];
+
+const byId = id => document.getElementById(id);
+const input = byId("website-url");
+const message = byId("check-message");
+const run = byId("run-button");
+const filters = [...document.querySelectorAll("[data-filter]")];
+let currentReport;
+let currentFilter = "all";
+let active = false;
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function buildReport(status, headers, source, checkedAt = new Date().toISOString(), reason = null) {
+  const rows = [
+    ["HTTPS", "good", "The backend received a response over HTTPS."],
+    ["HTTP status", status >= 200 && status < 300 ? "good" : "attention",
+      "The server responded with HTTP " + status + "." + (reason ? " " + reason : "")]
+  ];
+  for (const rule of headerRules) {
+    if (reason) {
+      rows.push([rule.title, "unknown", "No header result was recorded for this response."]);
+      continue;
+    }
+    const value = (headers[rule.key] ?? "").trim();
+    const passes = rule.passes(value);
+    rows.push([rule.title, passes ? "good" : "attention", passes ? rule.ok : rule.fix]);
+  }
+  return {
+    target: targetUrl,
+    checkedAt,
+    source,
+    scope: "Passive HTTPS and response-header assessment",
+    checks: rows.map(([check, outcome, guidance]) => ({ check, status: labels[outcome], guidance }))
+  };
+}
+
+function outcomeOf(check) {
+  return Object.keys(labels).find(outcome => labels[outcome] === check.status);
+}
+
+function drawFindings(filter = currentFilter) {
+  const list = byId("findings");
+  list.replaceChildren();
+  const visible = currentReport.checks.filter(check => filter === "all" || outcomeOf(check) === filter);
+  byId("empty-filter").hidden = visible.length > 0;
+  for (const check of visible) {
+    const row = element("div", "", "finding");
+    const detail = element("dd", "");
+    detail.append(element("span", check.status, "badge " + outcomeOf(check)), document.createTextNode(check.guidance));
+    row.append(element("dt", check.check), detail);
+    list.append(row);
+  }
+}
+
+function setFilter(filter) {
+  currentFilter = filter;
+  for (const button of filters) button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  drawFindings();
+}
+
+function showReport(report) {
+  currentReport = report;
+  const isExample = report.source === "Example report";
+  byId("report-target").textContent = report.target;
+  byId("report-mode").textContent = report.source;
+  byId("report-mode").classList.toggle("demo", isExample);
+  byId("report-meta").textContent = "Checked " + new Date(report.checkedAt).toLocaleString() + (isExample ? " · Saved demonstration result" : "");
+  byId("total-count").textContent = report.checks.length;
+  byId("passed-count").textContent = report.checks.filter(check => check.status === labels.good).length;
+  byId("attention-count").textContent = report.checks.filter(check => check.status === labels.attention).length;
+  byId("unknown-count").textContent = report.checks.filter(check => check.status === labels.unknown).length;
+  byId("report").hidden = false;
+  byId("report-nav").hidden = false;
+  setFilter("all");
+  byId("report-title").focus();
+}
+
+function validateResponse(data) {
+  return typeof data?.target === "string" &&
+    Number.isInteger(data.status) && data.status >= 200 && data.status <= 599 &&
+    (typeof data.reason === "string" ||
+      (data.headers && headerRules.every(rule => typeof data.headers[rule.key] === "string")));
+}
+
+byId("website-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (active) return;
+  if (!API_ORIGIN && location.hostname === "dast-project-team.github.io") {
+    message.textContent = "Connect this dashboard to its Render backend by setting API_ORIGIN in index.html.";
+    return;
+  }
+  let candidate;
+  try {
+    candidate = new URL(input.value.trim());
+    if (candidate.protocol !== "https:" || candidate.username || candidate.password) throw new Error();
+    candidate.search = "";
+    candidate.hash = "";
+  } catch {
+    message.textContent = "Enter a public HTTPS website URL without login details.";
+    return;
+  }
+  active = true;
+  run.disabled = true;
+  run.textContent = "Checking…";
+  message.textContent = "Checking HTTPS and security headers…";
+  try {
+    const endpoint = new URL("/api/check", API_ORIGIN || location.origin);
+    endpoint.searchParams.set("url", candidate.href);
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data?.error || "The assessment service returned an error.");
+    if (!validateResponse(data)) throw new Error("The assessment service returned an incomplete report.");
+
+    const report = buildReport(data.status, data.headers, "Live assessment", undefined, data.reason);
+    report.target = data.target;
+    showReport(report);
+    saveLiveReport(report);
+    message.textContent = "";
+  } catch (error) {
+    const detail = error.name === "TimeoutError" ? "The request timed out. Try again." :
+      error instanceof TypeError ? "The assessment service could not be reached. Try again." : error.message;
+    message.textContent = detail + (currentReport ? " The previous report is still shown." : "");
+  } finally {
+    active = false;
+    run.disabled = false;
+    run.textContent = "Run assessment →";
+  }
+});
+
+byId("fill-target").addEventListener("click", () => {
+  input.value = targetUrl;
+  input.focus();
+});
+byId("view-demo").addEventListener("click", () => {
+  if (active) return;
+  message.textContent = "";
+  const example = buildReport(200, {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "",
+    "x-content-type-options": "",
+    "referrer-policy": ""
+  }, "Example report", "2026-11-28T14:50:03.881Z");
+  showReport(example);
+});
+for (const button of filters) button.addEventListener("click", () => setFilter(button.dataset.filter));
+
+function download(filename, type, content) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function reportName(extension) {
+  const kind = currentReport.source === "Example report" ? "-example" : "";
+  return "dast-report" + kind + "." + extension;
+}
+byId("download-json").addEventListener("click", () => {
+  download(reportName("json"), "application/json", JSON.stringify(currentReport, null, 2));
+});
+byId("download-csv").addEventListener("click", () => {
+  const header = ["Target", "Checked at", "Source", "Check", "Status", "Guidance"];
+  const rows = currentReport.checks.map(check => [currentReport.target, currentReport.checkedAt, currentReport.source, check.check, check.status, check.guidance]);
+  const csv = [header, ...rows].map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(",")).join("\r\n");
+  download(reportName("csv"), "text/csv;charset=utf-8", csv);
+});
+window.addEventListener("beforeprint", () => { if (currentReport) drawFindings("all"); });
+window.addEventListener("afterprint", () => { if (currentReport) drawFindings(); });
+byId("print-report").addEventListener("click", () => window.print());
+input.value = targetUrl;
+
+function updateNavigation() {
+  const section = location.hash || "#overview";
+  for (const anchor of document.querySelectorAll(".sidebar nav a")) {
+    if (anchor.getAttribute("href") === section) anchor.setAttribute("aria-current", "location");
+    else anchor.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange", updateNavigation);
+updateNavigation();
+const historyKey = "dast-live-report-history-v1";
+const historyList = byId("history-list");
+const historyStatus = byId("history-status");
+
+function readReportHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter(report =>
+      report &&
+      typeof report.target === "string" &&
+      Number.isFinite(Date.parse(report.checkedAt)) &&
+      Array.isArray(report.checks) &&
+      report.checks.every(check =>
+        check &&
+        typeof check.check === "string" &&
+        Object.values(labels).includes(check.status) &&
+        typeof check.guidance === "string"
+      )
+    ).slice(0, 10);
+  } catch {
+    return [];
+  }
+}
+
+function showReportHistory() {
+  const reports = readReportHistory();
+  historyList.replaceChildren();
+  historyStatus.textContent = reports.length
+    ? ""
+    : "No live reports saved yet. Run an assessment to save your first report.";
+
+  for (const report of reports) {
+    const item = document.createElement("li");
+    const button = element(
+      "button",
+      "Open report · " + new Date(report.checkedAt).toLocaleString(),
+      "button"
+    );
+    button.type = "button";
+    button.addEventListener("click", () => {
+      showReport({ ...report, source: "Saved live assessment" });
+    });
+    item.append(button);
+    historyList.append(item);
+  }
+}
+
+function saveLiveReport(report) {
+  try {
+    const reports = [report, ...readReportHistory()].slice(0, 10);
+    localStorage.setItem(historyKey, JSON.stringify(reports));
+    showReportHistory();
+    historyStatus.textContent = "Latest assessment saved in this browser.";
+  } catch {
+    historyStatus.textContent =
+      "This browser could not save the report. You can still download it.";
+  }
+}
+showReportHistory();
+</script>
+</body>
+</html>
